@@ -6,69 +6,72 @@
 </head>
 <body>
 
+  <h1>Rock Paper Scissors</h1>
+  <div id="butona">
+    <button id="rock">Rock</button>
+    <button id="paper">Paper</button>
+    <button id="scissors">Scissors</button>
+  </div>
+  <div id="rezultati"></div>
+  <div id="pikët"></div>
+
   <script>
-    // Kodi vjen këtu
     function getComputerChoice() {
-  let zgjedhjet = ["rock", "paper", "scissors"];
-  let numriRastesishem = Math.floor(Math.random() * 3);
-  return zgjedhjet[numriRastesishem];
-}
-
-console.log(getComputerChoice());
-function getHumanChoice() {
-  let zgjedhja = prompt("Zgjidh: rock, paper, ose scissors");
-  return zgjedhja.toLowerCase();
-}
-
-console.log(getHumanChoice());
-function playRound(humanChoice, computerChoice) {
-  if (humanChoice === computerChoice) {
-    return "Barazim!";
-  }
-
-  if (
-    (humanChoice === "rock" && computerChoice === "scissors") ||
-    (humanChoice === "paper" && computerChoice === "rock") ||
-    (humanChoice === "scissors" && computerChoice === "paper")
-  ) {
-    return "Fiton lojtari!";
-  }
-
-  return "Fiton kompjuteri!";
-}
-console.log(playRound("rock", "scissors"));
-console.log(playRound("paper", "rock"));
-console.log(playRound("rock", "rock"));
-let humanScore = 0;
-let computerScore = 0;
-
-function playGame() {
-  for (let i = 0; i < 5; i++) {
-    let humanChoice = getHumanChoice();
-    let computerChoice = getComputerChoice();
-    let rezultati = playRound(humanChoice, computerChoice);
-
-    console.log("Raundi " + (i + 1) + ": " + rezultati);
-
-    if (rezultati === "Fiton lojtari!") {
-      humanScore++;
-    } else if (rezultati === "Fiton kompjuteri!") {
-      computerScore++;
+      let zgjedhjet = ["rock", "paper", "scissors"];
+      let numriRastesishem = Math.floor(Math.random() * 3);
+      return zgjedhjet[numriRastesishem];
     }
-  }
 
-  console.log("Pikët finale - Ti: " + humanScore + ", Kompjuteri: " + computerScore);
+    function playRound(humanChoice, computerChoice) {
+      if (humanChoice === computerChoice) {
+        return "Barazim!";
+      }
+      if (
+        (humanChoice === "rock" && computerChoice === "scissors") ||
+        (humanChoice === "paper" && computerChoice === "rock") ||
+        (humanChoice === "scissors" && computerChoice === "paper")
+      ) {
+        return "Fiton lojtari!";
+      }
+      return "Fiton kompjuteri!";
+    }
 
-  if (humanScore > computerScore) {
-    console.log("FITUE LOJA!");
-  } else if (computerScore > humanScore) {
-    console.log("HUMBE LOJËN!");
-  } else {
-    console.log("BARAZIM!");
-  }
-}
+    let humanScore = 0;
+    let computerScore = 0;
 
-playGame();
+    function updateRezultati(text) {
+      document.querySelector("#rezultati").textContent = text;
+    }
+
+    function updatePiket() {
+      document.querySelector("#pikët").textContent = "Pikët - Ti: " + humanScore + ", Kompjuteri: " + computerScore;
+    }
+
+    function playRoundUI(humanChoice) {
+      let computerChoice = getComputerChoice();
+      let rezultati = playRound(humanChoice, computerChoice);
+
+      if (rezultati === "Fiton lojtari!") {
+        humanScore++;
+      } else if (rezultati === "Fiton kompjuteri!") {
+        computerScore++;
+      }
+
+      updateRezultati("Ti: " + humanChoice + " | Kompjuteri: " + computerChoice + " → " + rezultati);
+      updatePiket();
+    }
+
+    document.querySelector("#rock").addEventListener("click", function () {
+      playRoundUI("rock");
+    });
+
+    document.querySelector("#paper").addEventListener("click", function () {
+      playRoundUI("paper");
+    });
+
+    document.querySelector("#scissors").addEventListener("click", function () {
+      playRoundUI("scissors");
+    });
   </script>
 
 </body>
